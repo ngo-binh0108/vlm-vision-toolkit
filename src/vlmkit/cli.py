@@ -38,6 +38,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--nms-iou", type=float, default=0.5)
     p.add_argument("--output", help="save an annotated copy of the image here")
 
+    p = sub.add_parser("segment", help="pixel masks for text prompts (CLIPSeg)")
+    _add_common(p)
+    p.add_argument("--prompts", nargs="+", required=True, help="text prompts")
+    p.add_argument("--threshold", type=float, default=0.4)
+    p.add_argument("--output", help="save a mask overlay of the image here")
+
     p = sub.add_parser("caption", help="describe an image (BLIP)")
     _add_common(p)
     p.add_argument("--prompt", help="conditional caption prefix, e.g. 'a photo of'")
@@ -103,6 +109,18 @@ def run(args: argparse.Namespace, kit: Optional[Any] = None) -> int:
             for d in detections
         ] or ["no detections above threshold"]
         _emit([d.to_dict() for d in detections], args.json, lines)
+    elif args.command == "segment":
+        masks = kit.segment(args.image, args.prompts, threshold=args.threshold, model=args.model)
+        if args.output:
+            from .image_io import load_image
+            from .visualize import draw_masks
+
+            draw_masks(load_image(args.image), masks).save(args.output)
+        _emit(
+            [m.to_dict() for m in masks],
+            args.json,
+            [f"{m.coverage:6.1%} of image  peak {m.score:.2f}  {m.label}" for m in masks],
+        )
     elif args.command == "caption":
         text = kit.caption(
             args.image, prompt=args.prompt, max_new_tokens=args.max_new_tokens, model=args.model

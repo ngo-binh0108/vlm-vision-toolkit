@@ -8,8 +8,8 @@ from . import config
 from .config import ToolkitConfig
 from .image_io import ImageSource
 from .loader import PipelineFactory, PipelineLoader
-from .tasks import answer, caption, classify, detect
-from .types import Detection, Label
+from .tasks import answer, caption, classify, detect, segment
+from .types import Detection, Label, Mask
 
 
 class VisionToolkit:
@@ -65,6 +65,17 @@ class VisionToolkit:
     ) -> List[Detection]:
         pipe = self._pipe(config.TASK_DETECT, model)
         return detect(pipe, image, queries, threshold=threshold, nms_iou=nms_iou)
+
+    def segment(
+        self,
+        image: ImageSource,
+        prompts: Sequence[str],
+        *,
+        threshold: float = 0.4,
+        model: Optional[str] = None,
+    ) -> List[Mask]:
+        pipe = self._pipe(config.TASK_SEGMENT, model)
+        return segment(pipe, image, prompts, threshold=threshold)
 
     def caption(
         self,
