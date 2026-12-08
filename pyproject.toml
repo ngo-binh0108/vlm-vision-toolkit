@@ -32,6 +32,9 @@ server = [
     "uvicorn>=0.29",
     "python-multipart>=0.0.9",
 ]
+demo = [
+    "gradio>=4.0",
+]
 dev = [
     "pytest>=8.0",
     "httpx>=0.27",

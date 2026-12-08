@@ -59,6 +59,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--port", type=int, default=8000)
     p.add_argument("--device", default="auto")
 
+    p = sub.add_parser("demo", help="launch the interactive Gradio web demo")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=7860)
+    p.add_argument("--share", action="store_true", help="create a temporary public gradio.live link")
+    p.add_argument("--device", default="auto")
+
     return parser
 
 
@@ -74,6 +80,12 @@ def run(args: argparse.Namespace, kit: Optional[Any] = None) -> int:
         from .server import serve
 
         serve(host=args.host, port=args.port, device=args.device)
+        return 0
+
+    if args.command == "demo":
+        from .demo import launch
+
+        launch(host=args.host, port=args.port, share=args.share, device=args.device)
         return 0
 
     if kit is None:
