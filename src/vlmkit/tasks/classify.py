@@ -40,6 +40,8 @@ def classify(
     """
     if "{}" not in template:
         raise ValueError("template must contain '{}' where the label goes")
+    if top_k is not None and top_k < 1:
+        raise ValueError("top_k must be positive")
     candidates = _clean_labels(labels)
     raw = pipe(
         load_image(image),
@@ -51,4 +53,4 @@ def classify(
         key=lambda item: item.score,
         reverse=True,
     )
-    return results[:top_k] if top_k else results
+    return results if top_k is None else results[:top_k]

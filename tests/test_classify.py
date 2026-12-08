@@ -30,3 +30,9 @@ def test_classify_requires_two_labels(rgb_image):
 def test_classify_template_must_have_slot(rgb_image):
     with pytest.raises(ValueError):
         classify(fake_clip, rgb_image, ["cat", "dog"], template="a photo")
+
+
+@pytest.mark.parametrize("top_k", [0, -1])
+def test_classify_rejects_top_k_below_one(rgb_image, top_k):
+    with pytest.raises(ValueError, match="top_k must be positive"):
+        classify(fake_clip, rgb_image, ["cat", "dog"], top_k=top_k)
