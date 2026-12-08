@@ -10,12 +10,15 @@ TASK_CLASSIFY = "zero-shot-image-classification"
 TASK_DETECT = "zero-shot-object-detection"
 TASK_CAPTION = "image-to-text"
 TASK_VQA = "visual-question-answering"
+# Not a transformers pipeline task: served by vlmkit.backends.clipseg.
+TASK_SEGMENT = "text-guided-segmentation"
 
 DEFAULT_MODELS: Dict[str, str] = {
     TASK_CLASSIFY: "openai/clip-vit-base-patch32",
     TASK_DETECT: "google/owlv2-base-patch16-ensemble",
     TASK_CAPTION: "Salesforce/blip-image-captioning-base",
     TASK_VQA: "dandelin/vilt-b32-finetuned-vqa",
+    TASK_SEGMENT: "CIDAS/clipseg-rd64-refined",
 }
 
 VALID_DEVICES = ("auto", "cpu", "cuda", "mps")
