@@ -60,3 +60,24 @@ class Detection:
 
     def to_dict(self) -> Dict[str, Any]:
         return {"label": self.label, "score": self.score, "box": asdict(self.box)}
+
+
+@dataclass(frozen=True, eq=False)
+class Mask:
+    """A per-pixel segmentation for one text prompt.
+
+    ``mask`` is a boolean ``numpy`` array of shape ``(height, width)``;
+    ``score`` is the peak per-pixel probability for the prompt.
+    """
+
+    label: str
+    score: float
+    mask: Any
+
+    @property
+    def coverage(self) -> float:
+        """Fraction of the image covered by the mask (0 to 1)."""
+        return float(self.mask.mean()) if self.mask.size else 0.0
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"label": self.label, "score": self.score, "coverage": self.coverage}
