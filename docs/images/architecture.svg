@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="400" viewBox="0 0 920 400" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+    </marker>
+  </defs>
+  <rect width="920" height="400" fill="#ffffff"/>
+
+  <!-- Column headings -->
+  <g font-size="13" fill="#666666" font-weight="600" letter-spacing="0.5">
+    <text x="100" y="30" text-anchor="middle">INTERFACES</text>
+    <text x="400" y="30" text-anchor="middle">CORE</text>
+    <text x="745" y="30" text-anchor="middle">TASKS → PRETRAINED VLMs</text>
+  </g>
+
+  <!-- Interfaces -->
+  <g font-size="14" fill="#191919">
+    <rect x="20" y="60" width="160" height="52" rx="8" fill="#f4f7fb" stroke="#c9d6e8"/>
+    <text x="100" y="82" text-anchor="middle" font-weight="600">Python API</text>
+    <text x="100" y="100" text-anchor="middle" font-size="12" fill="#666666">VisionToolkit()</text>
+
+    <rect x="20" y="132" width="160" height="52" rx="8" fill="#f4f7fb" stroke="#c9d6e8"/>
+    <text x="100" y="154" text-anchor="middle" font-weight="600">CLI</text>
+    <text x="100" y="172" text-anchor="middle" font-size="12" fill="#666666">vlmkit classify …</text>
+
+    <rect x="20" y="204" width="160" height="52" rx="8" fill="#f4f7fb" stroke="#c9d6e8"/>
+    <text x="100" y="226" text-anchor="middle" font-weight="600">REST API</text>
+    <text x="100" y="244" text-anchor="middle" font-size="12" fill="#666666">FastAPI · vlmkit serve</text>
+
+    <rect x="20" y="276" width="160" height="52" rx="8" fill="#f4f7fb" stroke="#c9d6e8"/>
+    <text x="100" y="298" text-anchor="middle" font-weight="600">Web demo</text>
+    <text x="100" y="316" text-anchor="middle" font-size="12" fill="#666666">Gradio · vlmkit demo</text>
+  </g>
+
+  <!-- Arrows: interfaces to toolkit -->
+  <g stroke="#666666" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M180,86 C230,86 240,170 288,180"/>
+    <path d="M180,158 C230,158 240,180 288,186"/>
+    <path d="M180,230 C230,230 240,196 288,192"/>
+    <path d="M180,302 C230,302 240,206 288,198"/>
+  </g>
+
+  <!-- Core -->
+  <g font-size="14" fill="#191919">
+    <rect x="290" y="150" width="220" height="80" rx="10" fill="#257de0"/>
+    <text x="400" y="184" text-anchor="middle" font-weight="700" fill="#ffffff" font-size="16">VisionToolkit</text>
+    <text x="400" y="206" text-anchor="middle" fill="#ffffff" font-size="12">one object, one method per task</text>
+
+    <rect x="290" y="64" width="220" height="56" rx="8" fill="#ffffff" stroke="#c9d6e8"/>
+    <text x="400" y="88" text-anchor="middle" font-weight="600">load_image</text>
+    <text x="400" y="106" text-anchor="middle" font-size="12" fill="#666666">path · URL · bytes · PIL → RGB</text>
+
+    <rect x="290" y="262" width="220" height="66" rx="8" fill="#ffffff" stroke="#c9d6e8"/>
+    <text x="400" y="286" text-anchor="middle" font-weight="600">PipelineLoader</text>
+    <text x="400" y="304" text-anchor="middle" font-size="12" fill="#666666">lazy load on first use,</text>
+    <text x="400" y="319" text-anchor="middle" font-size="12" fill="#666666">cached + thread-safe</text>
+  </g>
+  <g stroke="#666666" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M400,120 L400,148"/>
+    <path d="M400,230 L400,260"/>
+  </g>
+
+  <!-- Arrows: toolkit to tasks -->
+  <g stroke="#666666" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <path d="M510,180 C560,180 560,82 588,82"/>
+    <path d="M510,185 C560,185 560,146 588,146"/>
+    <path d="M510,190 L588,210"/>
+    <path d="M510,195 C560,195 560,274 588,274"/>
+    <path d="M510,200 C560,200 560,338 588,338"/>
+  </g>
+
+  <!-- Tasks -->
+  <g font-size="14" fill="#191919">
+    <rect x="590" y="58" width="310" height="48" rx="8" fill="#ffffff" stroke="#c9d6e8"/>
+    <text x="606" y="79" font-weight="600">Classify</text>
+    <text x="606" y="96" font-size="12" fill="#666666">CLIP · image vs. text labels → scores</text>
+
+    <rect x="590" y="122" width="310" height="48" rx="8" fill="#ffffff" stroke="#c9d6e8"/>
+    <text x="606" y="143" font-weight="600">Detect</text>
+    <text x="606" y="160" font-size="12" fill="#666666">OWLv2 · text queries → boxes</text>
+
+    <rect x="590" y="186" width="310" height="48" rx="8" fill="#ffffff" stroke="#c9d6e8"/>
+    <text x="606" y="207" font-weight="600">Segment</text>
+    <text x="606" y="224" font-size="12" fill="#666666">CLIPSeg · text prompts → pixel masks</text>
+
+    <rect x="590" y="250" width="310" height="48" rx="8" fill="#ffffff" stroke="#c9d6e8"/>
+    <text x="606" y="271" font-weight="600">Caption</text>
+    <text x="606" y="288" font-size="12" fill="#666666">BLIP · image → sentence</text>
+
+    <rect x="590" y="314" width="310" height="48" rx="8" fill="#ffffff" stroke="#c9d6e8"/>
+    <text x="606" y="335" font-weight="600">Ask (VQA)</text>
+    <text x="606" y="352" font-size="12" fill="#666666">ViLT · image + question → answers</text>
+  </g>
+
+  <text x="460" y="388" text-anchor="middle" font-size="12" fill="#666666">All models are pretrained checkpoints from the Hugging Face Hub: inference only, no training.</text>
+</svg>
