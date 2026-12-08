@@ -2,6 +2,7 @@
 
 __version__ = "0.1.0"
 
+from .toolkit import VisionToolkit  # noqa: E402
 from .types import BBox, Detection, Label  # noqa: E402
 
-__all__ = ["BBox", "Detection", "Label", "__version__"]
+__all__ = ["BBox", "Detection", "Label", "VisionToolkit", "__version__"]
