@@ -3,6 +3,7 @@
 from .caption import caption
 from .classify import classify
 from .detect import detect
+from .segment import segment
 from .vqa import answer
 
-__all__ = ["answer", "caption", "classify", "detect"]
+__all__ = ["answer", "caption", "classify", "detect", "segment"]
