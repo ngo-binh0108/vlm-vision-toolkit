@@ -5,12 +5,12 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict
 
-# Hugging Face pipeline task names used by each toolkit task.
+# Task keys. The first two are transformers pipeline names; the others are
+# served by the small backends in vlmkit.backends (see loader.default_factory).
 TASK_CLASSIFY = "zero-shot-image-classification"
 TASK_DETECT = "zero-shot-object-detection"
 TASK_CAPTION = "image-to-text"
 TASK_VQA = "visual-question-answering"
-# Not a transformers pipeline task: served by vlmkit.backends.clipseg.
 TASK_SEGMENT = "text-guided-segmentation"
 
 DEFAULT_MODELS: Dict[str, str] = {
