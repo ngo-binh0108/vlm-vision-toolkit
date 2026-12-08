@@ -1,9 +1,11 @@
 import io
+import urllib.error
 
 import pytest
 from PIL import Image
 
 from vlmkit.config import ToolkitConfig, resolve_device
+from vlmkit import image_io
 from vlmkit.image_io import load_image
 from vlmkit.loader import PipelineLoader
 from vlmkit.types import BBox
@@ -25,6 +27,27 @@ def test_load_image_from_bytes_converts_to_rgb():
 def test_load_image_missing_file(tmp_path):
     with pytest.raises(FileNotFoundError):
         load_image(str(tmp_path / "nope.jpg"))
+
+
+def test_load_image_rejects_non_image_file(tmp_path):
+    path = tmp_path / "notes.jpg"
+    path.write_text("not an image")
+    with pytest.raises(ValueError, match="Not a readable image"):
+        load_image(str(path))
+
+
+def test_load_image_rejects_non_image_bytes():
+    with pytest.raises(ValueError, match="Not a readable image"):
+        load_image(b"not an image")
+
+
+def test_load_image_reports_failed_download(monkeypatch):
+    def refuse(request, timeout):
+        raise urllib.error.URLError("name resolution failed")
+
+    monkeypatch.setattr(image_io.urllib.request, "urlopen", refuse)
+    with pytest.raises(OSError, match="Could not download https://example.invalid/a.jpg"):
+        load_image("https://example.invalid/a.jpg")
 
 
 def test_load_image_rejects_unknown_type():

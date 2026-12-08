@@ -1,7 +1,7 @@
 import json
 import os
 
-from vlmkit.cli import build_parser, run
+from vlmkit.cli import build_parser, main, run
 from vlmkit.types import BBox, Detection, Label
 
 
@@ -44,3 +44,21 @@ def test_caption_and_vqa(image_file, capsys):
     out = capsys.readouterr().out
     assert "a red square" in out
     assert '"label": "red"' in out
+
+
+def test_unreadable_image_is_an_error_not_a_traceback(tmp_path, monkeypatch, capsys):
+    from vlmkit import toolkit
+    from vlmkit.image_io import load_image
+
+    class LoadingKit:
+        def __init__(self, device):
+            pass
+
+        def caption(self, image, **kw):
+            load_image(image)
+
+    monkeypatch.setattr(toolkit, "VisionToolkit", LoadingKit)
+    path = tmp_path / "notes.png"
+    path.write_text("not an image")
+    assert main(["caption", str(path), "--device", "cpu"]) == 2
+    assert "error: Not a readable image" in capsys.readouterr().err
