@@ -5,7 +5,7 @@ from __future__ import annotations
 import threading
 from typing import Any, Callable, Dict, Optional, Tuple
 
-from .config import TASK_SEGMENT, resolve_device
+from .config import TASK_CAPTION, TASK_SEGMENT, TASK_VQA, resolve_device
 
 # (task, model, device) -> pipeline object
 PipelineFactory = Callable[[str, str, str], Any]
@@ -14,13 +14,23 @@ PipelineFactory = Callable[[str, str, str], Any]
 def default_factory(task: str, model: str, device: str) -> Any:
     """Build a ``transformers.pipeline``; imported lazily so tests need no torch.
 
-    Tasks without a transformers pipeline (text-guided segmentation) get a
-    small callable backend with the same "call it with an image" shape.
+    Tasks without a stable transformers pipeline get a small callable
+    backend with the same "call it with an image" shape: segmentation has
+    no pipeline at all, and transformers 5 removed the captioning and VQA
+    pipelines.
     """
     if task == TASK_SEGMENT:
         from .backends.clipseg import CLIPSegRunner
 
         return CLIPSegRunner(model, device)
+    if task == TASK_CAPTION:
+        from .backends.captioner import CaptionRunner
+
+        return CaptionRunner(model, device)
+    if task == TASK_VQA:
+        from .backends.vqa import VQARunner
+
+        return VQARunner(model, device)
     try:
         from transformers import pipeline
     except ImportError as exc:  # pragma: no cover - exercised only without extras
