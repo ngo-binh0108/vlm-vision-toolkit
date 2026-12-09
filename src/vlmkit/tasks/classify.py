@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from string import Formatter
 from typing import Any, List, Optional, Sequence
 
 from ..image_io import ImageSource, load_image
@@ -23,6 +24,21 @@ def _clean_labels(labels: Sequence[str]) -> List[str]:
     return cleaned
 
 
+def _validate_template(template: str) -> None:
+    """Ensure ``template`` has exactly one unnamed ``{}`` slot for the label.
+
+    CLIP fills the template with one positional argument
+    (``template.format(label)``). No slot drops the label; a second ``{}``
+    or a named/numbered field raises deep inside transformers. Catch both
+    here with a clear message.
+    """
+    fields = [name for _, name, _, _ in Formatter().parse(template) if name is not None]
+    if fields != [""]:
+        raise ValueError(
+            "template must contain exactly one '{}' where the label goes"
+        )
+
+
 def classify(
     pipe: Any,
     image: ImageSource,
@@ -38,8 +54,7 @@ def classify(
     improves accuracy over bare words. Scores are softmax-normalised over
     the given labels and sum to 1.
     """
-    if "{}" not in template:
-        raise ValueError("template must contain '{}' where the label goes")
+    _validate_template(template)
     candidates = _clean_labels(labels)
     raw = pipe(
         load_image(image),

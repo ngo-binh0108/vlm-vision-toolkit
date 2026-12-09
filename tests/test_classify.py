@@ -27,6 +27,15 @@ def test_classify_requires_two_labels(rgb_image):
         classify(fake_clip, rgb_image, ["cat", "  "])
 
 
-def test_classify_template_must_have_slot(rgb_image):
-    with pytest.raises(ValueError):
-        classify(fake_clip, rgb_image, ["cat", "dog"], template="a photo")
+@pytest.mark.parametrize(
+    "template",
+    [
+        "a photo",          # no slot at all
+        "a {} photo of {}",  # two slots
+        "a {0} photo",      # numbered field
+        "a {label} photo",  # named field
+    ],
+)
+def test_classify_rejects_bad_template(rgb_image, template):
+    with pytest.raises(ValueError, match="template must contain"):
+        classify(fake_clip, rgb_image, ["cat", "dog"], template=template)
