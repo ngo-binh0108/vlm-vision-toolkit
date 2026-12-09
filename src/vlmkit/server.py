@@ -75,10 +75,11 @@ def create_app(kit: Optional[Any] = None, device: str = "auto") -> FastAPI:
         image: UploadFile = File(...),
         queries: str = Form(..., description="comma-separated text queries"),
         threshold: float = Form(0.1),
+        nms_iou: float = Form(0.5, description="drop same-label boxes above this IoU; 1.0 keeps all"),
     ):
         img = await _read_image(image)
         try:
-            results = kit.detect(img, _split(queries), threshold=threshold)
+            results = kit.detect(img, _split(queries), threshold=threshold, nms_iou=nms_iou)
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
         return {"detections": [d.to_dict() for d in results], "width": img.width, "height": img.height}

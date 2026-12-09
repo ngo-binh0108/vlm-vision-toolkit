@@ -33,6 +33,10 @@ def test_detect_validates_input(rgb_image):
         detect(fake_owl, rgb_image, ["  "])
     with pytest.raises(ValueError):
         detect(fake_owl, rgb_image, ["a car"], threshold=1.5)
+    with pytest.raises(ValueError, match="nms_iou"):
+        detect(fake_owl, rgb_image, ["a car"], nms_iou=1.5)
+    with pytest.raises(ValueError, match="nms_iou"):
+        detect(fake_owl, rgb_image, ["a car"], nms_iou=-0.1)
 
 
 def test_nms_is_per_label():

@@ -20,7 +20,8 @@ class StubKit:
             raise ValueError("need two labels")
         return [Label(labels[0], 0.7), Label(labels[1], 0.3)]
 
-    def detect(self, image, queries, threshold=0.1):
+    def detect(self, image, queries, threshold=0.1, nms_iou=0.5):
+        self.last_nms_iou = nms_iou
         return [Detection(queries[0], 0.9, BBox(1, 1, 5, 5))]
 
     def caption(self, image, prompt=None):
@@ -31,8 +32,13 @@ class StubKit:
 
 
 @pytest.fixture
-def client():
-    return TestClient(create_app(kit=StubKit()))
+def kit():
+    return StubKit()
+
+
+@pytest.fixture
+def client(kit):
+    return TestClient(create_app(kit=kit))
 
 
 @pytest.fixture
@@ -64,6 +70,11 @@ def test_classify_validation_error(client, png_bytes):
 def test_detect_reports_image_size(client, png_bytes):
     body = client.post("/detect", files=files(png_bytes), data={"queries": "a car"}).json()
     assert body["width"] == 16 and body["detections"][0]["label"] == "a car"
+
+
+def test_detect_forwards_nms_iou(client, kit, png_bytes):
+    client.post("/detect", files=files(png_bytes), data={"queries": "a car", "nms_iou": "1.0"})
+    assert kit.last_nms_iou == 1.0
 
 
 def test_caption_and_vqa(client, png_bytes):

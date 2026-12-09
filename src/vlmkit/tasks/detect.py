@@ -48,6 +48,8 @@ def detect(
     """
     if not 0.0 <= threshold <= 1.0:
         raise ValueError("threshold must be between 0 and 1")
+    if not 0.0 <= nms_iou <= 1.0:
+        raise ValueError("nms_iou must be between 0 and 1")
     cleaned = [q.strip() for q in queries if q.strip()]
     if not cleaned:
         raise ValueError("Provide at least one text query")
